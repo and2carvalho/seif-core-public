@@ -1,0 +1,38 @@
+{
+  "name": "@and2carvalho/seif-core",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "repository": { "type": "git", "url": "https://github.com/and2carvalho/seif-core-public.git" },
+  "description": "TypeScript implementation of the SEIF Protocol sovereign envelope identity kernel",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": { "access": "restricted", "registry": "https://npm.pkg.github.com" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && npm run test:types && node test/s2.mjs && node test/manifest-digest.mjs && node test/conformance.mjs && node test/jcs-regression.test.mjs && node test/v1-contracts.mjs",
+    "test:v1": "npm run build && node test/v1-contracts.mjs",
+    "test:protocol": "npm run build && node test/conformance.mjs",
+    "test:types": "tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext test/environment-graph-types.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "typescript": "^5.8.3"
+  }
+}
